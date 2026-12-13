@@ -3,27 +3,27 @@ import Footer from '@/components/Footer';
 import { getTeam } from '@/lib/sanity';
 
 const udierFull = [
-  { letter: 'U', name: 'Ubícate', desc: 'Conoce dónde estás y define el punto de partida de tu formación.' },
-  { letter: 'D', name: 'Descubre', desc: 'Explora contenidos, herramientas y conexiones que amplían tu visión.' },
+  { letter: 'U', name: 'Ubícate', desc: 'Comprende tu punto de partida, fortalezas y áreas de crecimiento.' },
+  { letter: 'D', name: 'Descubre', desc: 'Explora contenidos y recursos relevantes a tu vocación y propósito de vida.' },
   { letter: 'I', name: 'Identifica', desc: 'Organiza los elementos y pasos que darán forma a tu ruta de aprendizaje.' },
-  { letter: 'E', name: 'Evalúa', desc: 'Mide tu progreso con indicadores claros y retroalimentación continua.' },
-  { letter: 'R', name: 'Replica', desc: 'Comparte lo aprendido y multiplica el impacto en tu comunidad.' },
+  { letter: 'E', name: 'Evalúa', desc: 'Mide tu progreso con herramientas de evaluación formativa personalizada.' },
+  { letter: 'R', name: 'Replica', desc: 'Aplica lo aprendido y multiplica el impacto en tu comunidad y entorno.' },
 ];
 
 const teamFallback = [
-  { name: 'José Ramón Alvarez', role: 'Director General', img: '/images/team-member-1.webp', creds: ['MBA en Administración de Empresas', 'Máster en Liderazgo Cristiano', '20+ años en educación cristiana'] },
-  { name: 'Mariela Luna de Alvarez', role: 'Directora Académica', img: '/images/team-member-2.webp', creds: ['Doctora en Educación', 'Especialista en Pedagogía', 'Autora de múltiples publicaciones'] },
-  { name: 'Juan Carlos Infante', role: 'Director de Tecnología', img: '/images/team-member-3.webp', creds: ['Ingeniero en Sistemas', 'Especialista en EdTech', 'Desarrollador de plataformas educativas'] },
-  { name: 'Hedemarrie Dussan', role: 'Coordinadora de Comunidad', img: '/images/about-hero.webp', creds: ['Licenciada en Comunicación Social', 'Community Manager certificada', 'Gestora de redes educativas'] },
+  { name: 'José Ramón Alvarez', role: 'Facilitador', img: '/images/team-member-1.webp', creds: ['Dr. Ciencias de la Educación', 'Magíster en Gerencia Educativa', 'Lic. en Teología Sistemática', 'Coach de Negocios — metodología EGM'] },
+  { name: 'Mariela Luna de Alvarez', role: 'Facilitadora', img: '/images/team-member-2.webp', creds: ['Magíster en Orientación de la Conducta', 'Lic. en Educación en Cs. Sociales', 'Certificada en Cuidados de Niños y Familia — Miami Dade College'] },
+  { name: 'Juan Carlos Infante', role: 'Facilitador', img: '/images/team-member-3.webp', creds: ['Dr. en Teología', 'Magíster en Divinidades — Consejería Profesional', 'Lic. en Teología'] },
+  { name: 'Hedemarrie Dussan', role: 'Facilitadora', img: '/images/about-hero.webp', creds: ['Dra. en Liderazgo Cristiano', 'Maestría en Educación — Tecnología Educativa', 'Lic. en Recursos Humanos; Comunicación Interpersonal y Grupal'] },
 ];
 
 const diffs = [
-  { ico: '🎯', title: 'Enfoque integral', desc: 'Combinamos formación espiritual, académica y práctica en cada programa.' },
-  { ico: '🌐', title: 'Alcance global', desc: 'Estudiantes en más de 10 países de América Latina y el mundo hispanohablante.' },
-  { ico: '📐', title: 'Metodología UDIER', desc: 'Un framework pedagógico probado que transforma conocimiento en acción.' },
-  { ico: '🤝', title: 'Comunidad activa', desc: 'Red de socios de aprendizaje que se apoyan y crecen juntos.' },
-  { ico: '💡', title: 'Innovación constante', desc: 'Herramientas digitales y métodos contemporáneos al servicio de la formación.' },
-  { ico: '❤️', title: 'Propósito eterno', desc: 'Todo lo que hacemos está fundamentado en principios bíblicos y valores cristianos.' },
+  { ico: '🕒', title: 'Aprendizaje Flexible', desc: 'Aprende a tu propio ritmo, en cualquier momento y desde cualquier dispositivo, compatibilizándolo con tu trabajo y vida personal.' },
+  { ico: '👨‍🏫', title: 'Facilitadores Expertos', desc: 'Mentores altamente calificados que aportan experiencia y pasión en cada sesión, garantizando un aprendizaje efectivo y personalizado.' },
+  { ico: '🎬', title: 'Recursos Multimedia', desc: 'Videos, simulaciones interactivas, pódcasts y material dinámico adaptado a diferentes estilos de aprendizaje.' },
+  { ico: '🤝', title: 'Comunidad Colaborativa', desc: 'Herramientas digitales que fomentan la interacción entre socios a través de foros, chats y proyectos colaborativos en línea.' },
+  { ico: '💰', title: 'Costos Reducidos', desc: 'Educación de calidad a menor costo que la formación tradicional, eliminando gastos de transporte, alojamiento y materiales impresos.' },
+  { ico: '📊', title: 'Evaluación Formativa', desc: 'Herramientas de seguimiento del progreso que brindan retroalimentación instantánea y facilitan un aprendizaje más personalizado.' },
 ];
 
 export const revalidate = 60;
@@ -43,8 +43,8 @@ export default async function NosotrosPage() {
     <>
       <div className="pg-header">
         <div className="pg-header-inner">
-          <h1>Nosotros</h1>
-          <p>Conoce la visión, el equipo y la metodología detrás de Alétheia.</p>
+          <h1>Somos CACVA — Centro Alétheia</h1>
+          <p>Una iniciativa educativa cristiana para empoderar a personas en todo el globo a través de formación colaborativa de excelencia.</p>
         </div>
       </div>
 
@@ -56,19 +56,19 @@ export default async function NosotrosPage() {
           </div>
           <div>
             <span className="sec-tag">Nuestra misión</span>
-            <h2 className="sec-h">Formación que transforma</h2>
-            <p className="sec-sub" style={{ marginBottom: 24 }}>Alétheia es una red de aprendizaje cristiana dedicada a la formación integral de líderes, emprendedores y educadores en América Latina.</p>
-            <div className="mission-block">
-              &ldquo;Creemos que la educación con propósito eterno tiene el poder de transformar personas, familias y comunidades enteras. Nuestro compromiso es hacer accesible una formación de excelencia que integre fe, conocimiento y acción.&rdquo;
+            <h2 className="sec-h">Empoderar socios de aprendizaje</h2>
+            <div className="mission-block" style={{ marginBottom: 24 }}>
+              &ldquo;Empoderar a los socios de aprendizaje para que desarrollen una comprensión profunda y vivida de su fe cristiana y pongan en práctica su vocación, talentos y Llamado Ministerial utilizando un espacio virtual que conecta a personas con intereses compartidos, recursos y aprendizaje colaborativo mutuo.&rdquo;
             </div>
+            <p className="sec-sub">Nuestros facilitadores están dedicados a impulsar el éxito académico, profesional y espiritual de cada socio de aprendizaje. Creamos planes y rutas de aprendizaje colaborativos personalizados basados en el currículo Árbol de Vida y el método UDIER.</p>
           </div>
         </div>
 
         {/* UDIER Full */}
         <div className="udier-full-wrap rev">
-          <span className="sec-tag">Metodología</span>
-          <h2 className="sec-h">El framework UDIER</h2>
-          <p className="sec-sub">Cinco fases diseñadas para transformar conocimiento en acción con propósito.</p>
+          <span className="sec-tag">Nuestra metodología</span>
+          <h2 className="sec-h">El Método UDIER</h2>
+          <p className="sec-sub">Cinco pasos que transforman el aprendizaje en competencias reales y aplicables.</p>
           <div className="udier-full-grid">
             {udierFull.map((s) => (
               <div key={s.letter} className="u-big-card">
@@ -83,9 +83,9 @@ export default async function NosotrosPage() {
         {/* Team */}
         <div className="team-section">
           <div className="rev">
-            <span className="sec-tag">Equipo</span>
-            <h2 className="sec-h">Nuestro equipo</h2>
-            <p className="sec-sub">Profesionales comprometidos con la excelencia educativa y el servicio cristiano.</p>
+            <span className="sec-tag">Nuestro equipo</span>
+            <h2 className="sec-h">Los facilitadores detrás de Alétheia</h2>
+            <p className="sec-sub">Expertos con formación académica y vocación de servicio, comprometidos con tu crecimiento integral.</p>
           </div>
           <div className="team-grid">
             {team.map((m) => (
@@ -95,7 +95,7 @@ export default async function NosotrosPage() {
                 </div>
                 <div className="team-info">
                   <div className="team-name">{m.name}</div>
-                  <div className="team-role-tag">● {m.role}</div>
+                  <div className="team-role-tag">✦ {m.role}</div>
                   <div className="team-creds">
                     {m.creds.map((c: string, i: number) => (
                       <div key={i} className="team-cred">{c}</div>
@@ -109,8 +109,8 @@ export default async function NosotrosPage() {
 
         {/* Differentiators */}
         <div className="rev">
-          <span className="sec-tag">¿Por qué Alétheia?</span>
-          <h2 className="sec-h">Lo que nos diferencia</h2>
+          <span className="sec-tag">¿Por qué elegirnos?</span>
+          <h2 className="sec-h">Cualidades que nos hacen diferentes</h2>
         </div>
         <div className="diff-grid" style={{ marginBottom: 80 }}>
           {diffs.map((d) => (
@@ -124,11 +124,11 @@ export default async function NosotrosPage() {
 
         {/* CTA */}
         <section className="home-cta rev" style={{ margin: '0 0 0' }}>
-          <h2>Únete a nuestra <span>comunidad</span></h2>
-          <p>Forma parte de una red de aprendizaje que está transformando América Latina.</p>
+          <h2>Tu viaje de aprendizaje <span>empieza hoy</span></h2>
+          <p>¿Listo para comenzar? Da el primer paso hacia una formación con propósito.</p>
           <div className="cta-btns">
-            <Link href="/cursos" className="btn-primary">Ver cursos →</Link>
-            <Link href="/contacto" className="btn-ghost">Contáctanos</Link>
+            <Link href="/cursos" className="btn-primary">Explorar cursos →</Link>
+            <Link href="/contacto" className="btn-ghost">Contactar un facilitador</Link>
           </div>
         </section>
       </div>

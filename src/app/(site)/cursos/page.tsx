@@ -3,13 +3,13 @@ import CoursesClient, { type Course } from '@/components/CoursesClient';
 import { getCourses } from '@/lib/sanity';
 
 const coursesFallback: Course[] = [
-  { title: 'Lanzamiento de Negocios con Propósito', desc: 'Desarrolla tu idea de negocio con fundamentos bíblicos y herramientas prácticas de emprendimiento moderno.', area: 'emprendimientos', price: 'Gratis', isFree: true, duration: '8 semanas', lessons: 12, active: true },
-  { title: 'Fundamentos de Teología Bíblica', desc: 'Estudio profundo de las doctrinas esenciales de la fe cristiana con una perspectiva académica y devocional.', area: 'teologia', price: '$29.99', isFree: false, duration: '10 semanas', lessons: 15, active: true },
-  { title: 'Liderazgo Transformacional Cristiano', desc: 'Desarrolla las habilidades de liderazgo que necesitas para influir positivamente en tu entorno personal y profesional.', area: 'personal', price: 'Gratis', isFree: true, duration: '6 semanas', lessons: 10, active: true },
-  { title: 'Marketing Digital para Ministerios', desc: 'Aprende estrategias digitales efectivas para expandir el alcance de tu ministerio o emprendimiento cristiano.', area: 'emprendimientos', price: '$19.99', isFree: false, duration: '6 semanas', lessons: 8, active: false },
-  { title: 'Hermenéutica Avanzada', desc: 'Métodos de interpretación bíblica para una comprensión más profunda y contextualizada de las Escrituras.', area: 'teologia', price: '$34.99', isFree: false, duration: '12 semanas', lessons: 18, active: false },
-  { title: 'Pedagogía Cristiana Innovadora', desc: 'Metodologías educativas contemporáneas aplicadas al contexto de la enseñanza cristiana y formación de discípulos.', area: 'educacion', price: '$24.99', isFree: false, duration: '8 semanas', lessons: 12, active: false },
-  { title: 'Inteligencia Emocional y Fe', desc: 'Integra los principios de la inteligencia emocional con una cosmovisión cristiana para relaciones más saludables.', area: 'personal', price: 'Gratis', isFree: true, duration: '4 semanas', lessons: 6, active: false },
+  { title: '¡Emprende Ya! Aprovecha tus Fortalezas', desc: 'Una formación con el método comprobado UDIER para que construyas tu empresa de manera segura y rentable, articulando tu propósito de vida con la razón de ser de tu emprendimiento.', area: 'emprendimientos', price: 'De pago', isFree: false, duration: '', lessons: 16, active: true },
+  { title: 'Liderazgo Eclesiástico y Transformación Digital: IA para una Exégesis Científicamente Responsable', desc: 'Cómo integrar la inteligencia artificial al quehacer teológico de forma responsable. Un curso para líderes que quieren navegar el siglo XXI con fidelidad bíblica.', area: 'teologia', price: 'De pago', isFree: false, duration: '', lessons: 16, active: true },
+  { title: 'Piloto Automático Off: El Manual para Vivir 100% como Discípulo de Jesucristo', desc: 'Un reto directo a quienes viven espiritualmente en modo automático. Las herramientas prácticas para un compromiso radical y completo como seguidor de Cristo. ¡Es gratis, aprovéchalo!', area: 'personal', price: 'Gratis', isFree: true, duration: '', lessons: 15, active: true },
+  { title: 'Diseño de Planes y Programas de Formación', desc: 'Aprende a estructurar programas de formación efectivos integrando la fe cristiana con metodologías del siglo XXI.', area: 'educacion', price: '', isFree: false, duration: '', active: false },
+  { title: 'La Fe Cristiana y la Tecnología Siglo XXI', desc: 'Cosmovisión bíblica para navegar el mundo digital, las redes sociales y los desafíos tecnológicos desde una perspectiva cristiana.', area: 'teologia', price: '', isFree: false, duration: '', active: false },
+  { title: 'Nuevos cursos de Alé Educación', desc: 'Estamos preparando programas de formación para educadores y facilitadores que desean enseñar con excelencia y propósito.', area: 'educacion', price: '', isFree: false, duration: '', active: false },
+  { title: 'Árbol de Vida: Tu Mapa de Competencias', desc: 'Descubre y desarrolla las competencias con las que Dios te dotó. Un journey de autoconocimiento profundo y aplicación práctica.', area: 'personal', price: '', isFree: false, duration: '', active: false },
 ];
 
 export const revalidate = 60;
@@ -35,8 +35,8 @@ export default async function CursosPage() {
     <>
       <div className="pg-header">
         <div className="pg-header-inner">
-          <h1>Cursos</h1>
-          <p>Explora nuestra oferta formativa en cuatro áreas de desarrollo integral.</p>
+          <h1>Elige tu área de aprendizaje</h1>
+          <p>Cuatro caminos, un mismo norte. Selecciona el área que más resuena con tu vocación.</p>
         </div>
       </div>
 

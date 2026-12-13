@@ -8,7 +8,7 @@ export default function ContactoPage() {
       <div className="pg-header">
         <div className="pg-header-inner">
           <h1>Contáctanos</h1>
-          <p>Estamos aquí para ayudarte. Escríbenos y te responderemos pronto.</p>
+          <p>¿Tienes preguntas sobre nuestros cursos? ¿Quieres apoyar el ministerio? Estamos aquí para ayudarte.</p>
         </div>
       </div>
 
@@ -17,27 +17,26 @@ export default function ContactoPage() {
           {/* Form */}
           <div className="cform-wrap rev">
             <h3>Envíanos un mensaje</h3>
-            <p className="sub">Completa el formulario y nos pondremos en contacto contigo.</p>
+            <p className="sub">Nuestro equipo responde en menos de 24 horas.</p>
             <form onSubmit={(e) => e.preventDefault()}>
               <div className="fg-row">
                 <div className="fg"><label>Nombre</label><input type="text" placeholder="Tu nombre" /></div>
                 <div className="fg"><label>Apellido</label><input type="text" placeholder="Tu apellido" /></div>
               </div>
               <div className="fg-row">
-                <div className="fg"><label>Email</label><input type="email" placeholder="tu@email.com" /></div>
-                <div className="fg"><label>Teléfono</label><input type="tel" placeholder="+1 (555) 000-0000" /></div>
+                <div className="fg"><label>Correo electrónico</label><input type="email" placeholder="tu@email.com" /></div>
+                <div className="fg"><label>Teléfono (con código de país)</label><input type="tel" placeholder="+1 (555) 000-0000" /></div>
               </div>
               <div className="fg">
-                <label>Área de interés</label>
+                <label>¿Qué área te interesa?</label>
                 <select defaultValue="">
-                  <option value="" disabled>Selecciona un área</option>
-                  <option>ALÉ EMPRENDIMIENTOS</option>
-                  <option>ALÉ TEOLOGÍA</option>
-                  <option>ALÉ EDUCACIÓN</option>
-                  <option>ALÉ PERSONAL</option>
-                  <option>Consultoría</option>
-                  <option>Alianza institucional</option>
-                  <option>Otro</option>
+                  <option value="" disabled>Selecciona una opción</option>
+                  <option>Alé Emprendimientos</option>
+                  <option>Alé Teología</option>
+                  <option>Alé Educación</option>
+                  <option>Alé Personal</option>
+                  <option>Información general</option>
+                  <option>Donaciones / Patrocinio</option>
                 </select>
               </div>
               <div className="fg"><label>Mensaje</label><textarea placeholder="¿En qué podemos ayudarte?" /></div>
@@ -49,8 +48,8 @@ export default function ContactoPage() {
           <div>
             {/* Donation */}
             <div className="don-card rev">
-              <h3>Apoya nuestra misión</h3>
-              <p>Tu donación nos ayuda a llevar educación cristiana de calidad a más personas en América Latina.</p>
+              <h3>💙 Apoya el ministerio</h3>
+              <p>Si deseas contribuir con este ministerio cristiano de formación educativa online, cada contribución marca una diferencia. ¡Gracias!</p>
               <div className="don-amts">
                 <button className="don-amt on">$4.99</button>
                 <button className="don-amt">$9.99</button>
@@ -90,16 +89,16 @@ export default function ContactoPage() {
             <div className="rev" style={{ marginTop: 20 }}>
               <h4 style={{ fontSize: 16, fontWeight: 800, color: 'var(--dark)', marginBottom: 16 }}>Preguntas frecuentes</h4>
               <details style={{ marginBottom: 12, background: 'var(--white)', border: '1px solid var(--border)', borderRadius: 14, padding: '16px 20px' }}>
-                <summary style={{ fontWeight: 700, fontSize: 14, color: 'var(--dark)', cursor: 'pointer' }}>¿Cómo me inscribo en un curso?</summary>
-                <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.65 }}>Selecciona el curso de tu interés en nuestra sección de Cursos y haz clic en &ldquo;Inscribirme&rdquo;. Recibirás un correo de confirmación con los detalles de acceso.</p>
+                <summary style={{ fontWeight: 700, fontSize: 14, color: 'var(--dark)', cursor: 'pointer' }}>¿Las sesiones son en línea o presencial?</summary>
+                <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.65 }}>Ofrecemos opciones tanto en línea como presencial, grupales o personalizadas, adaptadas a diferentes horarios.</p>
               </details>
               <details style={{ marginBottom: 12, background: 'var(--white)', border: '1px solid var(--border)', borderRadius: 14, padding: '16px 20px' }}>
-                <summary style={{ fontWeight: 700, fontSize: 14, color: 'var(--dark)', cursor: 'pointer' }}>¿Los cursos tienen certificación?</summary>
-                <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.65 }}>Sí, al completar un curso recibirás un certificado digital emitido por CACVA que acredita tu formación.</p>
+                <summary style={{ fontWeight: 700, fontSize: 14, color: 'var(--dark)', cursor: 'pointer' }}>¿Puedo personalizar mi horario?</summary>
+                <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.65 }}>¡Sí! Ofrecemos horarios flexibles que se integran perfectamente a tu rutina y disponibilidad.</p>
               </details>
               <details style={{ marginBottom: 12, background: 'var(--white)', border: '1px solid var(--border)', borderRadius: 14, padding: '16px 20px' }}>
-                <summary style={{ fontWeight: 700, fontSize: 14, color: 'var(--dark)', cursor: 'pointer' }}>¿Puedo tomar cursos desde cualquier país?</summary>
-                <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.65 }}>¡Por supuesto! Todos nuestros cursos son 100% en línea y accesibles desde cualquier lugar del mundo con conexión a internet.</p>
+                <summary style={{ fontWeight: 700, fontSize: 14, color: 'var(--dark)', cursor: 'pointer' }}>¿Cómo se seleccionan los mentores?</summary>
+                <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 10, lineHeight: 1.65 }}>Nuestros mentores son seleccionados por su experiencia, trayectoria profesional y pasión por el desarrollo integral cristiano.</p>
               </details>
             </div>
           </div>
