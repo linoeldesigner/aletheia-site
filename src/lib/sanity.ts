@@ -32,3 +32,7 @@ export async function getDownloadables() {
 export async function getNewsletters() {
   return safeFetch(queries.newsletters);
 }
+
+export async function getTeam() {
+  return safeFetch(queries.team);
+}

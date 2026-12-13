@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Footer from '@/components/Footer';
+import { getTeam } from '@/lib/sanity';
 
 const udierFull = [
   { letter: 'U', name: 'Ubícate', desc: 'Conoce dónde estás y define el punto de partida de tu formación.' },
@@ -9,7 +10,7 @@ const udierFull = [
   { letter: 'R', name: 'Replica', desc: 'Comparte lo aprendido y multiplica el impacto en tu comunidad.' },
 ];
 
-const team = [
+const teamFallback = [
   { name: 'José Ramón Alvarez', role: 'Director General', img: '/images/team-member-1.webp', creds: ['MBA en Administración de Empresas', 'Máster en Liderazgo Cristiano', '20+ años en educación cristiana'] },
   { name: 'Mariela Luna de Alvarez', role: 'Directora Académica', img: '/images/team-member-2.webp', creds: ['Doctora en Educación', 'Especialista en Pedagogía', 'Autora de múltiples publicaciones'] },
   { name: 'Juan Carlos Infante', role: 'Director de Tecnología', img: '/images/team-member-3.webp', creds: ['Ingeniero en Sistemas', 'Especialista en EdTech', 'Desarrollador de plataformas educativas'] },
@@ -25,7 +26,19 @@ const diffs = [
   { ico: '❤️', title: 'Propósito eterno', desc: 'Todo lo que hacemos está fundamentado en principios bíblicos y valores cristianos.' },
 ];
 
-export default function NosotrosPage() {
+export const revalidate = 60;
+
+export default async function NosotrosPage() {
+  const cmsTeam = await getTeam();
+  const team = (cmsTeam as any[]).length > 0
+    ? (cmsTeam as any[]).map((m) => ({
+        name: m.name,
+        role: m.role || '',
+        img: m.photoUrl || '/images/about-hero.webp',
+        creds: Array.isArray(m.credentials) ? m.credentials : [],
+      }))
+    : teamFallback;
+
   return (
     <>
       <div className="pg-header">
@@ -84,7 +97,7 @@ export default function NosotrosPage() {
                   <div className="team-name">{m.name}</div>
                   <div className="team-role-tag">● {m.role}</div>
                   <div className="team-creds">
-                    {m.creds.map((c, i) => (
+                    {m.creds.map((c: string, i: number) => (
                       <div key={i} className="team-cred">{c}</div>
                     ))}
                   </div>

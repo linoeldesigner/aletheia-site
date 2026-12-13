@@ -1,13 +1,44 @@
-'use client';
 import Footer from '@/components/Footer';
+import NewsletterForm from '@/components/NewsletterForm';
+import { getTestimonials } from '@/lib/sanity';
+import { urlFor } from '@/sanity/client';
 
-const testimonials = [
-  { area: 'Emprendimientos', color: 'var(--neg)', quote: 'Gracias a Alétheia pude estructurar mi emprendimiento con propósito. La metodología UDIER me dio claridad para avanzar paso a paso. Hoy tengo un negocio que honra a Dios y sirve a mi comunidad.', name: 'María González', place: 'Colombia', img: '/images/testimonial-1.webp' },
-  { area: 'Teología', color: 'var(--teo)', quote: 'Los cursos de teología me abrieron una perspectiva completamente nueva. Es una formación rigurosa pero accesible y llena de gracia. Cada lección me acercó más a entender el corazón de Dios.', name: 'Carlos Mendoza', place: 'México', img: '/images/testimonial-2.webp' },
-  { area: 'Desarrollo Personal', color: 'var(--per)', quote: 'El acompañamiento personalizado marca la diferencia. No es solo un curso, es una comunidad que te impulsa a crecer integralmente. Las herramientas que recibí transformaron mi liderazgo.', name: 'Ana Lucia Rojas', place: 'Perú', img: '/images/testimonial-3.webp' },
+const areaColors: Record<string, string> = {
+  emprendimientos: 'var(--neg)',
+  teologia: 'var(--teo)',
+  educacion: 'var(--edu)',
+  personal: 'var(--per)',
+};
+
+const areaLabels: Record<string, string> = {
+  emprendimientos: 'Emprendimientos',
+  teologia: 'Teología',
+  educacion: 'Educación',
+  personal: 'Desarrollo Personal',
+};
+
+const testimonialsFallback = [
+  { color: 'var(--neg)', areaLabel: 'Emprendimientos', quote: 'Gracias a Alétheia pude estructurar mi emprendimiento con propósito. La metodología UDIER me dio claridad para avanzar paso a paso. Hoy tengo un negocio que honra a Dios y sirve a mi comunidad.', name: 'María González', place: 'Colombia', avatarUrl: '/images/testimonial-1.webp', rating: 5 },
+  { color: 'var(--teo)', areaLabel: 'Teología', quote: 'Los cursos de teología me abrieron una perspectiva completamente nueva. Es una formación rigurosa pero accesible y llena de gracia. Cada lección me acercó más a entender el corazón de Dios.', name: 'Carlos Mendoza', place: 'México', avatarUrl: '/images/testimonial-2.webp', rating: 5 },
+  { color: 'var(--per)', areaLabel: 'Desarrollo Personal', quote: 'El acompañamiento personalizado marca la diferencia. No es solo un curso, es una comunidad que te impulsa a crecer integralmente. Las herramientas que recibí transformaron mi liderazgo.', name: 'Ana Lucia Rojas', place: 'Perú', avatarUrl: '/images/testimonial-3.webp', rating: 5 },
 ];
 
-export default function ComunidadPage() {
+export const revalidate = 60;
+
+export default async function ComunidadPage() {
+  const cms = await getTestimonials();
+  const testimonials = (cms as any[]).length > 0
+    ? (cms as any[]).map((t) => ({
+        color: t.area ? (areaColors[t.area] || 'var(--brand)') : 'var(--brand)',
+        areaLabel: t.area ? (areaLabels[t.area] || t.area) : '',
+        quote: t.quote,
+        name: t.name,
+        place: t.location || '',
+        avatarUrl: t.avatar ? urlFor(t.avatar).width(96).height(96).url() : '',
+        rating: t.rating || 5,
+      }))
+    : testimonialsFallback;
+
   return (
     <>
       <div className="pg-header">
@@ -26,17 +57,24 @@ export default function ComunidadPage() {
         </div>
 
         <div className="testi-full-grid">
-          {testimonials.map((t, i) => (
-            <div key={i} className="t-card rev">
-              <div className="t-area"><span className="t-dot" style={{ background: t.color }} />{t.area}</div>
-              <div className="t-stars">★★★★★</div>
-              <p className="t-q">&ldquo;{t.quote}&rdquo;</p>
-              <div className="t-auth">
-                <div className="t-av"><img src={t.img} alt={t.name} /></div>
-                <div><div className="t-nm">{t.name}</div><div className="t-pl">{t.place}</div></div>
+          {testimonials.map((t, i) => {
+            const stars = '★'.repeat(t.rating) + '☆'.repeat(5 - t.rating);
+            return (
+              <div key={i} className="t-card rev">
+                {t.areaLabel && <div className="t-area"><span className="t-dot" style={{ background: t.color }} />{t.areaLabel}</div>}
+                <div className="t-stars">{stars}</div>
+                <p className="t-q">&ldquo;{t.quote}&rdquo;</p>
+                <div className="t-auth">
+                  {t.avatarUrl ? (
+                    <div className="t-av"><img src={t.avatarUrl} alt={t.name} /></div>
+                  ) : (
+                    <div className="t-av" style={{ background: t.color, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 700, fontSize: 16 }}>{t.name.charAt(0)}</div>
+                  )}
+                  <div><div className="t-nm">{t.name}</div><div className="t-pl">{t.place}</div></div>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* YouTube */}
@@ -50,10 +88,7 @@ export default function ComunidadPage() {
         <div className="rev" style={{ textAlign: 'center', margin: '64px auto', maxWidth: 480 }}>
           <h3 style={{ fontSize: 22, fontWeight: 800, color: 'var(--dark)', marginBottom: 10 }}>Únete a nuestra newsletter</h3>
           <p style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 24 }}>Recibe contenido exclusivo, actualizaciones y recursos directamente en tu bandeja de entrada.</p>
-          <form style={{ display: 'flex', gap: 10 }} onSubmit={(e) => e.preventDefault()}>
-            <input type="email" placeholder="tu@email.com" style={{ flex: 1, padding: '12px 16px', borderRadius: 12, border: '1.5px solid var(--border)', background: 'var(--light)', fontFamily: 'inherit', fontSize: 14, outline: 'none' }} />
-            <button className="btn-primary" type="submit">Suscribirme</button>
-          </form>
+          <NewsletterForm />
         </div>
       </div>
 

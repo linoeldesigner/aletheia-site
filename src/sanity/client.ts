@@ -39,7 +39,7 @@ export const queries = {
     _id, name, location, area, quote, avatar, rating
   }`,
   courses: `*[_type == "course"] | order(order asc) {
-    _id, title, slug, area, description, coverImage, price, isFree, duration, lessons, externalUrl, isComingSoon
+    _id, title, slug, area, description, "coverUrl": coverImage.asset->url, price, isFree, duration, lessons, externalUrl, isComingSoon
   }`,
   books: `*[_type == "book"] | order(_createdAt desc) {
     _id, title, author, cover, description, externalUrl, "fileUrl": file.asset->url
@@ -49,5 +49,8 @@ export const queries = {
   }`,
   newsletters: `*[_type == "newsletter"] | order(publishedAt desc) {
     _id, title, edition, externalUrl, publishedAt, "fileUrl": file.asset->url
+  }`,
+  team: `*[_type == "teamMember"] | order(order asc) {
+    _id, name, role, credentials, "photoUrl": photo.asset->url
   }`,
 };
