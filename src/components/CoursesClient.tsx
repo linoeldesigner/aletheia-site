@@ -54,7 +54,7 @@ export default function CoursesClient({ courses }: { courses: Course[] }) {
 
           if (!c.active) {
             return (
-              <div key={i} className="c-card soon rev">
+              <div key={i} className="c-card soon">
                 <div className="soon-ph">
                   <span className="soon-tag">🔒 Próximamente</span>
                 </div>
@@ -76,7 +76,7 @@ export default function CoursesClient({ courses }: { courses: Course[] }) {
           const btnCls = c.area === 'emprendimientos' ? 'cb-neg' : c.area === 'teologia' ? 'cb-teo' : c.area === 'educacion' ? 'cb-edu' : 'cb-per';
 
           return (
-            <div key={i} className="c-card rev">
+            <div key={i} className="c-card">
               <div className="c-img">
                 {c.coverUrl ? (
                   <img src={c.coverUrl} alt={c.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
